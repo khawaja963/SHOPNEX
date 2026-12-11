@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_navy_background">#071A3A</color>
+    <color name="launcher_emerald_background">#082B2A</color>
+    <color name="launcher_burgundy_background">#2B101D</color>
+    <color name="launcher_silver_background">#252C36</color>
+</resources>
