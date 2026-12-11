@@ -276,7 +276,7 @@ private fun PasswordRecoveryScreen(
                             codeSent = true
                         } else {
                             if (newPassword != confirmPassword) throw IllegalArgumentException("Passwords do not match.")
-                            client.verifyCodeAndReset(channel, destination, code, newPassword)
+                            client.verifyCode(channel, destination, code)
                             auth.replacePasswordAfterVerifiedRecovery(newPassword.toCharArray())
                             onRecovered()
                         }
@@ -446,9 +446,9 @@ private fun AppIconSettingsScreen() {
                     }
                     selected = option.id
                     prefs.edit().putString("launcher_icon", option.id).apply()
-                    message = tx("App icon changed. If it does not update immediately, wait a moment or restart the launcher.")
+                    message = "App icon changed. If it does not update immediately, wait a moment or restart the launcher."
                 } catch (e: Exception) {
-                    message = tx("Could not change app icon. Please restart the app and try again.")
+                    message = "Could not change app icon. Please restart the app and try again."
                 }
             }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = palette.surface), shape = RoundedCornerShape(14.dp)) {
                 Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -1188,7 +1188,7 @@ private fun ContactScreen(title: String, records: List<Triple<Long, String, Stri
 @Composable
 private fun StockScreen(repository: ShopnexRepository, products: List<ProductEntity>) {
     val scope = rememberCoroutineScope(); var message by remember { mutableStateOf("") }
-    Column(Modifier.weight(1f)) {
+    Column(Modifier.fillMazSize()){
         Text(tx("Stock / Inventory"), color = Silver, style = MaterialTheme.typography.titleLarge)
         Text(tx("Current stock is stored locally and available offline."), color = Silver, style = MaterialTheme.typography.bodySmall)
         if (message.isNotBlank()) Text(tx(message), color = ElectricBlue)
