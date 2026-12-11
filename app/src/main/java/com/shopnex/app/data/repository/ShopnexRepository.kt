@@ -198,7 +198,7 @@ class ShopnexRepository(private val database: ShopnexDatabase) {
             partyName = sale.customerName ?: "Walk-in", linkedSaleId = sale.id, amount = refundDue,
             note = "Refund/credit due for sales return ${sale.invoiceNumber}", occurredAt = now, updatedAt = now
         ))
-        return returnId
+        returnId
     }
 
     /** Return items to supplier; returned quantities are removed from current stock. */
