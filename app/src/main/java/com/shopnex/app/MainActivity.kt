@@ -1188,7 +1188,7 @@ private fun ContactScreen(title: String, records: List<Triple<Long, String, Stri
 @Composable
 private fun StockScreen(repository: ShopnexRepository, products: List<ProductEntity>) {
     val scope = rememberCoroutineScope(); var message by remember { mutableStateOf("") }
-    Column(Modifier.fillMazSize()){
+    Column(Modifier.fillMaxSize()){
         Text(tx("Stock / Inventory"), color = Silver, style = MaterialTheme.typography.titleLarge)
         Text(tx("Current stock is stored locally and available offline."), color = Silver, style = MaterialTheme.typography.bodySmall)
         if (message.isNotBlank()) Text(tx(message), color = ElectricBlue)
