@@ -142,7 +142,7 @@ private val urduText = mapOf(
     "Supplier" to "سپلائر",
     "Customer" to "کسٹمر",
     "Current stock is stored locally and available offline." to "موجودہ اسٹاک فون میں محفوظ ہے اور آف لائن دستیاب ہے۔",
-    "All figures are generated from this phone"s offline database." to "تمام اعدادوشمار اس فون کے آف لائن ڈیٹا سے حاصل کیے گئے ہیں۔",
+    "All figures are generated from this phone's offline database." to "تمام اعدادوشمار اس فون کے آف لائن ڈیٹا سے حاصل کیے گئے ہیں۔",
     "Total sales for the last seven days" to "گزشتہ سات دنوں کی کل سیلز",
     "Customers — tap a name to view purchases" to "کسٹمرز — خریداری دیکھنے کے لیے نام منتخب کریں",
     "Customer Ledger & Purchase History" to "کسٹمر کھاتہ اور خریداری کی ہسٹری",
