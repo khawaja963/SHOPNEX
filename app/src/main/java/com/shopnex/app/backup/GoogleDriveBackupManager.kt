@@ -118,7 +118,7 @@ class GoogleDriveBackupManager(private val context: Context) {
         }
         val response = readResponse(connection)
         val obj = JSONObject(response.toString(Charsets.UTF_8))
-        returnDriveBackup(obj.getString("id"), obj.getString("name"), obj.optString("createdTime"), obj.optString("size"))
+        return DriveBackup(obj.getString("id"), obj.getString("name"), obj.optString("createdTime"), obj.optString("size"))
     }
 
     private fun request(url: URL, method: String, token: String): ByteArray {
