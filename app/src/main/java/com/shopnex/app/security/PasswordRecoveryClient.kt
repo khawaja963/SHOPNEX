@@ -57,7 +57,7 @@ class PasswordRecoveryClient(private val context: Context) {
             val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
             val json = if (text.isBlank()) JSONObject() else JSONObject(text)
             if (status !in 200..299) throw IllegalStateException(json.optString("message", "Recovery service error ($status)."))
-            returnjson
+            return json
         } finally {
             connection.disconnect()
         }
